@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заварка41 — чайные бомбочки ручной работы</title>
+<meta name="description" content="Чайные бомбочки из изомальта с листовым чаем, сухофруктами, ягодами и цветами. Новогодние подарочные наборы.">
+<meta property="og:title" content="Заварка41 — чайные бомбочки ручной работы">
+<meta property="og:description" content="Опустите бомбочку в горячую воду — оболочка растает и раскроет чай, ягоды и цветы.">
+<meta property="og:image" content="img/logo_green.png">
+<link rel="icon" href="img/emblem_green.png">
+<script>
+// Раздел с видео показывается, только если в папке video есть хотя бы одно видео
+function checkVideos(){var v=document.querySelectorAll('#videos video');var s=document.getElementById('video');if(s)s.style.display=v.length?'':'none';if(window.layout)layout()}
+</script>
+<style>
+@font-face{font-family:Marck;src:url(fonts/marck.woff2) format('woff2');font-display:swap;unicode-range:U+0400-04FF}
+@font-face{font-family:Marck;src:url(fonts/marck-lat.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mont;font-weight:400;src:url(fonts/mont-cyr-400.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Mont;font-weight:600;src:url(fonts/mont-cyr-600.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/mont-cyr-700.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:Mont;font-weight:400;src:url(fonts/mont-lat-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mont;font-weight:600;src:url(fonts/mont-lat-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/mont-lat-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--g:#0B2D1D;--g2:#24563E;--c:#F6EFE2;--gold:#B0813A;--w:#fff;--hdr:64px}
+*{box-sizing:border-box}
+/* курсор: чайный лист (кончик листа — точка клика); на ссылках лист становится золотым */
+@media(hover:hover) and (pointer:fine){
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2C15 2 28 8 26 21c-1 7-11 8-17 2C4 18 2 10 2 2z' fill='%230B2D1D' stroke='%23F6EFE2' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 3q11 9 19 19' fill='none' stroke='%2363A37F' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M22 22l6 7' stroke='%230B2D1D' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 2 2,auto}
+a,button,summary,label,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2C15 2 28 8 26 21c-1 7-11 8-17 2C4 18 2 10 2 2z' fill='%23B0813A' stroke='%23FFFFFF' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 3q11 9 19 19' fill='none' stroke='%23F3D9A4' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M22 22l6 7' stroke='%23B0813A' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='6' r='2.2' fill='%23B0813A' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E") 2 2,pointer}
+button:disabled{cursor:not-allowed}
+input,textarea{cursor:text}
+}
+/* плавный скролл (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font:16px/1.6 Mont,system-ui,sans-serif;color:var(--g);background:var(--g)}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;width:100%}
+h2{font-family:Marck,cursive;font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.1;margin:0 0 8px;text-align:center}
+.lead{text-align:center;max-width:640px;margin:0 auto 32px;color:var(--g2)}
+.btn{display:inline-block;background:var(--g);color:var(--c);text-decoration:none;font:600 16px/1.2 Mont,system-ui,sans-serif;padding:14px 26px;border-radius:40px;border:0;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:transparent;color:var(--g);border:2px solid var(--g)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #0b2d1d14}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hdr)}
+header img{height:44px;display:block}
+nav a{text-decoration:none;font-weight:600;font-size:14px;margin-left:22px}
+nav a:hover{color:var(--gold)}
+@media(max-width:760px){nav a:not(.tg){display:none}}
+
+/* ===== экраны: каждый блок — высотой с экран, следующий наезжает на предыдущий ===== */
+.scr{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hdr) + 40px) 0 56px;isolation:isolate;background:var(--w)}
+.scr+.scr{border-radius:28px 28px 0 0;box-shadow:0 -14px 40px #0b2d1d24}
+.scr>.wrap{transform-origin:50% 0;transform:scale(calc(1 - var(--p,0) * .06)) translateY(calc(var(--p,0) * -40px));will-change:transform}
+.scr::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--g);opacity:calc(var(--p,0) * .5);pointer-events:none;z-index:5}
+.cream{background:var(--c)}
+/* появление контента */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.scr{position:relative}.scr>.wrap{transform:none!important}.scr::after{display:none}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+/* hero */
+.hero{padding-top:calc(var(--hdr) + 24px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:Marck,cursive;font-weight:400;font-size:clamp(44px,6.5vw,76px);line-height:1.02;margin:0 0 16px}
+.hero p{font-size:18px;max-width:480px;margin:0 0 28px}
+.hero .tag{letter-spacing:.24em;text-transform:uppercase;font-size:12px;font-weight:600;color:#8A6428;margin-bottom:14px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .media{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 55%,var(--c) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .media img{width:58%}
+.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center;gap:20px}.hero p{margin-left:auto;margin-right:auto;font-size:16px}.hero .btns{justify-content:center}.hero .media{width:min(220px,55vw);margin:0 auto;order:-1}}
+/* how */
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how3 div{text-align:center;padding:28px 20px;border-radius:20px;background:var(--c)}
+.how3 b{display:block;font-family:Marck,cursive;font-weight:400;font-size:30px;color:#8A6428;line-height:1}
+.how3 h3{margin:10px 0 6px;font-size:18px}
+.how3 p{margin:0;font-size:15px}
+@media(max-width:760px){.how3{grid-template-columns:1fr;gap:12px}.how3 div{padding:18px 18px}}
+
+/* ===== каталог вкусов ===== */
+#vkusy .wrap{max-width:1280px}
+.flavors{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.flavor{flex:0 0 calc((100% - 60px) / 4);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 10px #0b2d1d10;display:flex;flex-direction:column;border-top:6px solid var(--acc)}
+#vkusy{padding-bottom:36px}
+#vkusy .lead{margin-bottom:24px}
+.ph{position:relative;aspect-ratio:2/1;background:linear-gradient(160deg,#fff,#f4efe6);display:flex;align-items:center;justify-content:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ball{width:34%;aspect-ratio:1;border-radius:50%;box-shadow:inset -8px -10px 20px #0002,0 10px 24px #0b2d1d26}
+.fbody{padding:16px 20px 18px}
+.flavor h3{font-family:Marck,cursive;font-weight:400;font-size:27px;line-height:1.05;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.base{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--g2)}
+.base::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px}
+.taste{margin:8px 0 6px;font-size:15px}
+details summary{font-weight:600;font-size:14px;color:var(--g2);padding:8px 0;list-style-position:inside}
+details p{font-size:14px;margin:4px 0 0}
+.muted{color:#3d5c4c}
+@media(max-width:1024px) and (min-width:761px){.flavor{flex-basis:calc((100% - 40px) / 3)}}
+/* телефон: карусель с боковым скроллом */
+.rail-nav{display:none}
+@media(max-width:760px){
+  .flavors,.sets{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 14px;scroll-padding:0 20px;scrollbar-width:none;gap:14px;-webkit-overflow-scrolling:touch}
+  .flavors::-webkit-scrollbar,.sets::-webkit-scrollbar{display:none}
+  .flavor,.set{flex:0 0 82%;scroll-snap-align:start}
+  .ph{aspect-ratio:4/3}
+  .rail-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+  .rail-nav button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:20px;line-height:1}
+  .rail-nav button:disabled{opacity:.3}
+  .rail-dots{display:flex;gap:6px}
+  .rail-dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .2s,width .2s}
+  .rail-dots i.on{opacity:1;width:18px;border-radius:4px}
+}
+
+/* ===== собрать набор ===== */
+#sobrat .wrap{max-width:1080px}
+#sobrat .lead{max-width:760px;margin-bottom:24px}
+.b-step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin:0 0 12px}
+.b-step i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--c);font:700 13px/28px Mont,system-ui,sans-serif;font-style:normal;text-align:center}
+.b-step .all{margin-left:auto;font-size:14px;font-weight:600;color:var(--g);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px;background:none;border:0;padding:8px 0}
+.b-step .all:hover{color:#8A6428}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.sizes button{background:var(--c);border:2px solid #0b2d1d14;border-radius:18px;padding:14px 8px 12px;font:600 14px/1.25 Mont,system-ui,sans-serif;color:var(--g);text-align:center;transition:border-color .2s,box-shadow .2s,background .2s}
+.sizes button:hover{border-color:#0b2d1d40}
+.sizes button b{display:block;font:400 40px/1 Marck,cursive;margin-bottom:2px}
+.sizes button small{display:block;margin-top:6px;font-size:12px;font-weight:400;color:#3d5c4c}
+.sizes button[aria-checked=true]{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px #0b2d1d14,0 6px 16px #0b2d1d1a}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0 0 18px;padding:0}
+.picks li{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;background:var(--c);border:1.5px solid #0b2d1d12;border-radius:18px;transition:border-color .2s,background .2s}
+.picks li.has{background:#fff;border-color:var(--acc)}
+.picks .th{flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(160deg,#fff,#efe6d4);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.picks .th span{width:62%;aspect-ratio:1;border-radius:50%;box-shadow:inset -3px -4px 8px #0003,0 3px 8px #0b2d1d22}
+.picks .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.picks .nm{flex:1;min-width:0;line-height:1.25}
+.picks .nm b{display:block;font-weight:700;font-size:15px}
+.picks .nm small{font-size:12px;color:#3d5c4c}
+.step{display:flex;align-items:center;flex:none;border:2px solid var(--g);border-radius:40px;background:#fff;padding:2px}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;font:600 20px/1 Mont,system-ui,sans-serif;color:var(--g)}
+.step button:not(:disabled):hover{background:var(--c)}
+.step button:disabled{opacity:.3}
+.step output{min-width:22px;text-align:center;font-weight:700}
+.bar{position:sticky;bottom:16px;z-index:3;display:flex;align-items:center;gap:20px;background:#fff;border:2px solid var(--g);border-radius:22px;padding:14px 16px 14px 20px;box-shadow:0 12px 30px #0b2d1d26}
+.bar .st{flex:1;min-width:0;font-size:15px}
+.bar .st b{font-weight:700}
+.prog{height:8px;border-radius:8px;background:var(--c);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--g2));transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.bar .btn{padding:12px 22px;font-size:15px;white-space:nowrap}
+.bar .btn:disabled,#b-order:disabled{opacity:.4;transform:none}
+.cart{margin-top:16px;background:var(--c);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px 28px}
+.cart[hidden]{display:none}
+.cart h3{font:400 30px/1 Marck,cursive;margin:0 0 10px}
+.cart ol{margin:0;padding:0;list-style:none}
+.cart li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #0b2d1d14;font-size:14px}
+.cart li div{flex:1}
+.cart li b{display:block;font-size:15px}
+.cart li .x{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #0b2d1d33;background:#fff;color:var(--g);font-size:16px;line-height:1}
+.cart li .x:hover{border-color:var(--g)}
+.cart label{display:block;font-size:13px;font-weight:600;color:var(--g2);margin-bottom:12px}
+.cart input,.cart textarea{display:block;width:100%;margin-top:5px;font:15px/1.4 Mont,system-ui,sans-serif;color:var(--g);background:#fff;border:1.5px solid #0b2d1d26;border-radius:12px;padding:10px 12px;resize:vertical}
+.cart input:focus,.cart textarea:focus{outline:2px solid var(--g);outline-offset:1px}
+#b-order{width:100%;padding:16px}
+.b-hint{font-size:12.5px;color:#3d5c4c;margin:10px 0 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--g);color:var(--c);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.picks{grid-template-columns:1fr}.cart{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .sizes{gap:8px}.sizes button{padding:10px 4px;font-size:12px;border-radius:14px}.sizes button b{font-size:32px}.sizes button small{font-size:10.5px}
+  .picks li{padding:8px 10px 8px 8px;gap:10px}.picks .th{width:46px;height:46px}
+  .step button{width:36px;height:36px}
+  .bar{flex-wrap:wrap;gap:10px;padding:12px 14px}.bar .st{flex:1 0 100%}.bar .btn{flex:1;padding:12px 10px}
+}
+
+/* sets */
+#nabory{background:var(--g);color:var(--c)}
+#nabory .lead{color:#d8cfbd}
+.ny{display:block;text-align:center;letter-spacing:.24em;text-transform:uppercase;font-size:12px;font-weight:600;color:#D9B676;margin-bottom:6px}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.set{background:#ffffff0d;border:1px solid #ffffff26;border-radius:20px;padding:26px 22px;display:flex;flex-direction:column}
+.dots{display:grid;gap:8px;height:96px;align-content:center;justify-content:start;grid-template-columns:repeat(3,28px)}
+.dots.n1{grid-template-columns:56px}.dots.n1 span{width:56px;height:56px}
+.dots.n2{grid-template-columns:repeat(2,40px)}.dots.n2 span{width:40px;height:40px}
+.dots.n4{grid-template-columns:repeat(2,34px)}.dots.n4 span{width:34px;height:34px}
+.dots span{width:28px;height:28px;border-radius:50%;display:block;box-shadow:inset -3px -4px 8px #0003}
+.count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D9B676;font-weight:600;margin-top:10px}
+.set h3{font-family:Marck,cursive;font-weight:400;font-size:32px;line-height:1.05;margin:6px 0 8px}
+.set p{font-size:15px;margin:0 0 16px;flex:1}
+.price{font-size:14px;font-weight:600;margin-bottom:12px}
+.price a{color:#D9B676}
+.set .pick{display:block;text-align:center;background:var(--c);color:var(--g);padding:11px 16px;font-size:14px}
+.incl{margin:30px auto 0;max-width:760px;text-align:center;font-size:15px;color:#d8cfbd}
+.incl b{color:var(--c)}
+@media(max-width:900px) and (min-width:761px){.sets{grid-template-columns:repeat(2,1fr)}}
+/* brew */
+.brew{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #0b2d1d14}
+ol.steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:var(--c);font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps h3{margin:2px 0;font-size:17px}ol.steps p{margin:0;font-size:15px}
+.info{background:var(--c);border-radius:20px;padding:22px 26px}
+.info h3{margin:0 0 6px;font-size:17px}.info p,.info li{font-size:15px}.info p{margin:0 0 12px}
+.info ul{margin:0 0 12px;padding-left:20px}
+.warn{border-left:4px solid var(--gold);padding-left:12px}
+@media(max-width:860px){.brew{grid-template-columns:1fr}}
+/* video */
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vbox{aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#fff;position:relative;box-shadow:0 2px 10px #0b2d1d10}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.videos{grid-template-columns:1fr 1fr}}
+/* contacts */
+#kontakty{text-align:center}
+.cbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+footer{position:relative;z-index:2;background:var(--g);color:#d8cfbd;padding:30px 0;font-size:12px;text-align:center}
+footer img{height:56px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#top"><img src="img/logo_green.png" alt="Заварка41"></a>
+  <nav><a href="#vkusy">Вкусы</a><a href="#sobrat">Собрать набор</a><a href="#kak-zavarivat">Как заваривать</a><a href="#kontakty">Контакты</a><a class="tg btn" style="padding:9px 18px;color:var(--c)" href="#sobrat">Заказать</a></nav>
+</div></header>
+
+<section class="scr hero cream" id="top"><div class="wrap">
+  <div>
+    <div class="tag">Чайные бомбочки ручной работы</div>
+    <h1>Чай, который раскрывается у&nbsp;вас на&nbsp;глазах</h1>
+    <p>Опустите бомбочку в горячую воду — оболочка из изомальта растает, и в чайнике распустятся листовой чай, ягоды, фрукты и цветы.</p>
+    <div class="btns"><a class="btn" href="#sobrat">Собрать набор</a><a class="btn light" href="#vkusy">Все вкусы</a></div>
+  </div>
+  <div class="media">
+    <img src="img/logo_green.png" alt="">
+    <!-- Положите видео в папку video под именем hero.mp4, и оно заиграет здесь вместо логотипа -->
+    <video src="video/hero.mp4" autoplay muted loop playsinline onerror="this.remove()" onloadeddata="this.previousElementSibling.style.display='none'"></video>
+  </div>
+</div></section>
+
+<section class="scr" id="kak"><div class="wrap">
+  <h2>Как это работает</h2>
+  <p class="lead">Красивый подарок и чайная церемония в одном — без заварочных пакетиков и ситечек.</p>
+  <div class="how3">
+    <div><b>1</b><h3>Бомбочка в воду</h3><p>Опустите бомбочку в прозрачный чайник с горячей водой.</p></div>
+    <div><b>2</b><h3>Оболочка тает</h3><p>Изомальт растворяется, и внутри раскрываются чай, ягоды и цветы.</p></div>
+    <div><b>3</b><h3>Чай готов</h3><p>Через 3–5 минут разливайте по чашкам и наслаждайтесь.</p></div>
+  </div>
+</div></section>
+
+<section class="scr cream" id="vkusy"><div class="wrap">
+  <h2>Наши вкусы</h2>
+  <p class="lead">Семь авторских сочетаний: чёрный и зелёный чай, фруктовые сборы, сублимированные ягоды и цветы.</p>
+  <div class="flavors" id="flavors">
+    <article class="flavor" style="--acc:#8E1F3A">
+      <div class="ph">
+        <img src="photos/venice.jpg" alt="Чайная бомбочка «Венецианская ночь»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#ffd9d9 0,#d2384a 38%,#7d1424 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Венецианская ночь</h3>
+        <div class="base">чёрный чай · ягоды · роза</div>
+        <p class="taste">Глубокий ягодно-цветочный вкус с бархатистыми нотами розы.</p>
+        <details><summary>Состав</summary>
+          <p>Чёрный чай, ежевика, красная смородина, кусочки клубники, лепестки красной розы.</p>
+          <p class="muted">Бомбочка красная, украшена: сублимированная клубника и бутоны розы.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#4F8A3C">
+      <div class="ph">
+        <img src="photos/skazochny.jpg" alt="Чайная бомбочка «Сказочный»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#e6ffd9 0,#5f9e4a 40%,#1f4f25 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Сказочный</h3>
+        <div class="base">зелёный чай · клюква · клубника</div>
+        <p class="taste">Свежий вкус с кислинкой северной клюквы и сладостью клубники.</p>
+        <details><summary>Состав</summary>
+          <p>Зелёный чай ганпаудер, цельная северная клюква, кусочки клубники, лепестки розы, натуральные ароматические масла.</p>
+          <p class="muted">Бомбочка зелёная, украшена: сублимированная клубника.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#D9711E">
+      <div class="ph">
+        <img src="photos/orange.jpg" alt="Чайная бомбочка «Апельсиновый заряд»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#ffd9d9 0,#d2384a 38%,#7d1424 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Апельсиновый заряд</h3>
+        <div class="base">фруктовый сбор · без кофеина</div>
+        <p class="taste">Яркий кисло-сладкий вкус гибискуса и апельсина. Без кофеина.</p>
+        <details><summary>Состав</summary>
+          <p>Гибискус, кусочки яблока, шиповник, кусочки ананаса, дольки апельсина, изюм.</p>
+          <p class="muted">Бомбочка красная, украшена: сушёная долька апельсина.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#E0634F">
+      <div class="ph">
+        <img src="photos/grapefruit.jpg" alt="Чайная бомбочка «Сочный грейпфрут»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#ffffff 0,#f3efe6 45%,#d9cfbd 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Сочный грейпфрут</h3>
+        <div class="base">чёрный чай · цитрус · лемонграсс</div>
+        <p class="taste">Бодрый цитрусовый вкус с лимонной свежестью.</p>
+        <details><summary>Состав</summary>
+          <p>Чёрный чай, лимонная трава (лемонграсс), цедра апельсина, дольки апельсина.</p>
+          <p class="muted">Бомбочка прозрачная, украшена: сушёная долька апельсина.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#8FA332">
+      <div class="ph">
+        <img src="photos/pear.jpg" alt="Чайная бомбочка «Сладкая груша»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#e6ffd9 0,#5f9e4a 40%,#1f4f25 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Сладкая груша</h3>
+        <div class="base">зелёный чай · груша · ананас</div>
+        <p class="taste">Нежный сладко-фруктовый вкус спелой груши.</p>
+        <details><summary>Состав</summary>
+          <p>Зелёный чай, кусочки груши, изюм, кубики ананаса, лепестки сафлора.</p>
+          <p class="muted">Бомбочка зелёная, украшена: сублимированная малина.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#6B2C5B">
+      <div class="ph">
+        <img src="photos/shantaram.jpg" alt="Чайная бомбочка «Шантарам»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#ffd9d9 0,#d2384a 38%,#7d1424 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Шантарам</h3>
+        <div class="base">чёрный чай · ягоды · цветы</div>
+        <p class="taste">Гармоничный ягодно-цветочный вкус с кисло-сладким ароматом.</p>
+        <details><summary>Состав</summary>
+          <p>Чёрный чай, ягоды аронии, красная смородина, ежевика, листья брусники, лепестки василька и календулы.</p>
+          <p class="muted">Бомбочка красная, украшена: сублимированная малина.</p>
+        </details>
+      </div>
+    </article>
+    <article class="flavor" style="--acc:#C2364B">
+      <div class="ph">
+        <img src="photos/cranberry.jpg" alt="Чайная бомбочка «Клюквенный»" loading="lazy" onerror="this.remove()">
+        <div class="ball" style="background:radial-gradient(circle at 35% 30%,#ffffff 0,#f3efe6 45%,#d9cfbd 100%)"></div>
+      </div>
+      <div class="fbody">
+        <h3>Клюквенный</h3>
+        <div class="base">зелёный чай сенча · клюква</div>
+        <p class="taste">Лёгкий освежающий вкус с клюквенной кислинкой.</p>
+        <details><summary>Состав</summary>
+          <p>Китайский зелёный чай сенча, кусочки клюквы, цветки василька, лепестки подсолнечника.</p>
+          <p class="muted">Бомбочка прозрачная, украшена: сублимированная облепиха.</p>
+        </details>
+      </div>
+    </article>
+  </div>
+  <div class="rail-nav" data-for="flavors"><button type="button" aria-label="Предыдущий вкус">‹</button><div class="rail-dots"></div><button type="button" aria-label="Следующий вкус">›</button></div>
+</div></section>
+
+<section class="scr" id="sobrat"><div class="wrap">
+  <h2>Соберите набор</h2>
+  <p class="lead">Выберите размер набора, затем вкусы. В заказ можно добавить несколько наборов.</p>
+  <div class="b-step"><i>1</i>Размер набора</div>
+  <div class="sizes" role="radiogroup" aria-label="Размер набора" id="sizes"></div>
+  <div class="b-step"><i>2</i>Вкусы <button type="button" class="all" id="b-all">Взять по одной каждого</button></div>
+  <ul class="picks" id="picks"></ul>
+  <div class="bar">
+    <div class="st"><span id="b-status" aria-live="polite"></span><div class="prog"><i id="b-prog"></i></div></div>
+    <button type="button" class="btn light" id="b-reset">Сбросить</button>
+    <button type="button" class="btn" id="b-add" disabled>Добавить набор</button>
+  </div>
+  <div class="cart" id="cart" hidden>
+    <div>
+      <h3>Ваш заказ</h3>
+      <ol id="cart-list"></ol>
+    </div>
+    <div>
+      <label>К какой дате нужен заказ<input type="date" id="b-date"></label>
+      <label>Пожелания или подпись на открытке<textarea id="b-note" rows="2" placeholder="Например: «Маме с любовью»"></textarea></label>
+      <button class="btn" type="button" id="b-order">Сделать заказ</button>
+      <p class="b-hint">Откроется переписка в Telegram с готовым сообщением — останется нажать «Отправить».</p>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="scr" id="kak-zavarivat"><div class="wrap">
+  <h2>Как заваривать</h2>
+  <p class="lead">Пять простых шагов к идеальной чашке.</p>
+  <div class="brew">
+    <ol class="steps"><li><span class="n">1</span><div><h3>Подготовьте воду</h3><p>Вскипятите воду и дайте ей остыть до <b>85–95 °C</b>. Не заливайте крутым кипятком — так цветы и ягоды сохранят вкус и цвет.</p></div></li><li><span class="n">2</span><div><h3>Налейте в чайник</h3><p>Налейте <b>500 мл</b> воды в прозрачный чайник — так будет видно, как раскрывается бомбочка.</p></div></li><li><span class="n">3</span><div><h3>Опустите бомбочку</h3><p>Аккуратно достаньте бомбочку из упаковки и опустите в воду. Изомальтовая оболочка тает, и внутри раскрываются чай, ягоды и цветы.</p></div></li><li><span class="n">4</span><div><h3>Дайте настояться</h3><p>Настаивайте <b>3–5 минут</b>, затем перемешайте ложкой, чтобы оболочка растворилась полностью.</p></div></li><li><span class="n">5</span><div><h3>Наслаждайтесь</h3><p>Разлейте по чашкам и наслаждайтесь ароматным чаем!</p></div></li></ol>
+    <div class="info">
+      <h3>Что внутри</h3>
+      <p>Листовой чай, сухофрукты, сублимированные ягоды и цветы. Состав каждого вкуса указан на его этикетке.</p>
+      <h3>Оболочка из изомальта</h3>
+      <p>Изомальт (Е953) — сахарозаменитель, который получают из сахарной свёклы.</p>
+      <ul><li><b>Слабее влияет на уровень сахара в крови</b>, чем обычный сахар.</li><li><b>Меньше калорий:</b> около 2 ккал на грамм против 4 у сахара.</li><li><b>Бережёт зубы:</b> не вызывает кариес.</li></ul>
+      <p class="warn">В ягодах и сухофруктах есть природные сахара. При диабете, аллергии или особом питании проконсультируйтесь с врачом. В больших количествах изомальт может оказывать слабительное действие.</p>
+      <h3>Хранение</h3>
+      <p style="margin:0">В сухом прохладном месте, в закрытой упаковке — оболочка боится влаги. Срок годности — 6 месяцев.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="scr cream" id="video" style="display:none"><div class="wrap">
+  <h2>Посмотрите, как это красиво</h2>
+  <p class="lead">Короткие видео о том, как раскрывается бомбочка. Больше — в нашем Telegram-канале.</p>
+  <div class="videos" id="videos">
+    <!-- Положите видео в папку video как 1.mp4, 2.mp4, 3.mp4 -->
+    <div class="vbox"><video src="video/1.mp4" muted loop playsinline controls preload="metadata" onerror="this.parentNode.remove();checkVideos()"></video></div>
+    <div class="vbox"><video src="video/2.mp4" muted loop playsinline controls preload="metadata" onerror="this.parentNode.remove();checkVideos()"></video></div>
+    <div class="vbox"><video src="video/3.mp4" muted loop playsinline controls preload="metadata" onerror="this.parentNode.remove();checkVideos()"></video></div>
+  </div>
+</div></section>
+
+<section class="scr cream" id="kontakty"><div class="wrap">
+  <h2>Заказать</h2>
+  <p class="lead">Напишите нам — поможем выбрать вкусы и соберём набор к нужной дате.</p>
+  <div class="cbtns"><a class="btn" href="https://t.me/zavarka_41">Telegram @zavarka_41</a><a class="btn light" href="https://www.instagram.com/zavarka_41">Instagram* @zavarka_41</a></div>
+</div></section>
+
+<footer>
+  <img src="img/logo_white.png" alt="Заварка41"><br>
+  Чайные бомбочки ручной работы · © 2026 Заварка41<br><br>
+  * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// ===== НАСТРОЙКА: ник в Telegram, куда приходят заказы (без @) =====
+var TG_USER = 'streletsssss';
+
+document.querySelectorAll('#videos video').forEach(function(v){v.addEventListener('loadedmetadata',checkVideos)});
+
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var secs = [].slice.call(document.querySelectorAll('.scr'));
+
+// --- плавный скролл ---
+var lenis = null;
+if (window.Lenis && !reduce) {
+  lenis = new Lenis({duration:1.15, easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}, smoothWheel:true});
+  (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+}
+
+// --- «стопка» экранов: высокий блок прилипает нижним краем, чтобы его было видно целиком ---
+function visible(){return secs.filter(function(s){return s.style.display!=='none'})}
+function layout(){
+  visible().forEach(function(s){s.style.top=Math.min(0,innerHeight-s.offsetHeight)+'px'});
+  tick();
+}
+function tick(){
+  var v=visible();
+  for(var i=0;i<v.length;i++){
+    var nx=v[i+1]; var p=0;
+    if(nx){var t=nx.getBoundingClientRect().top;p=Math.max(0,Math.min(1,1-t/innerHeight))}
+    v[i].style.setProperty('--p',p.toFixed(3));
+  }
+}
+if(!reduce){addEventListener('scroll',tick,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);layout()}
+
+// --- переход по якорям с учётом «стопки» ---
+function naturalTop(el){var y=0;for(var s=document.body.firstElementChild;s&&s!==el;s=s.nextElementSibling){if(s.tagName==='SECTION'&&getComputedStyle(s).display!=='none')y+=s.offsetHeight}return y}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=a.getAttribute('href').slice(1); var el=document.getElementById(id); if(!el) return;
+  e.preventDefault();
+  if(a.dataset.size) setSize(+a.dataset.size);
+  var y=naturalTop(el);
+  if(lenis) lenis.scrollTo(y,{duration:1.4}); else scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+});
+
+// --- появление контента при скролле ---
+if(!reduce && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  secs.forEach(function(s){
+    var items=s.querySelectorAll('.tag,h1,.hero p,.btns,.media,h2,.lead,.ny,.how3>div,.flavor,.b-step,.sizes,.picks li,.set,.incl,.steps li,.info,.vbox,.cbtns');
+    items.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',Math.min(i,8)*0.07+'s');io.observe(el)});
+  });
+}
+
+// --- карусели на телефоне ---
+document.querySelectorAll('.rail-nav').forEach(function(nav){
+  var rail=document.getElementById(nav.dataset.for), items=rail.children, dots=nav.querySelector('.rail-dots'), b=nav.querySelectorAll('button');
+  for(var i=0;i<items.length;i++) dots.appendChild(document.createElement('i'));
+  function idx(){var best=0,d=1e9;for(var i=0;i<items.length;i++){var x=Math.abs(items[i].offsetLeft-rail.offsetLeft-rail.scrollLeft-20);if(x<d){d=x;best=i}}return best}
+  function upd(){var k=idx();[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===k)});b[0].disabled=k===0;b[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4}
+  function go(dir){var k=Math.max(0,Math.min(items.length-1,idx()+dir));rail.scrollTo({left:items[k].offsetLeft-rail.offsetLeft-20,behavior:'smooth'})}
+  b[0].onclick=function(){go(-1)};b[1].onclick=function(){go(1)};
+  rail.addEventListener('scroll',upd,{passive:true});upd();
+});
+
+// ===== конструктор набора =====
+var FL=[].map.call(document.querySelectorAll('.flavor'),function(a){var img=a.querySelector('.ph img');return {name:a.querySelector('h3').textContent,base:a.querySelector('.base').textContent,ball:a.querySelector('.ball').style.background,acc:a.style.getPropertyValue('--acc'),img:img?img.getAttribute('src'):''}});
+var SIZES=[{n:1,name:'Маленькое чудо'},{n:2,name:'Тепло вдвоём'},{n:4,name:'Четыре желания'},{n:6,name:'Коробка чудес'}];
+var size=SIZES[3], cnt=FL.map(function(){return 0}), cart=[];
+var $=function(id){return document.getElementById(id)};
+function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c)}
+function bombs(n){return n+' '+plural(n,'бомбочка','бомбочки','бомбочек')}
+function bombsGen(n){return n+' '+(n%10===1&&n%100!==11?'бомбочки':'бомбочек')} // «из 1 бомбочки», «из 2 бомбочек»
+function total(){return cnt.reduce(function(a,b){return a+b},0)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+$('sizes').innerHTML=SIZES.map(function(s){return '<button type="button" role="radio" data-n="'+s.n+'" title="'+s.name+'"><b>'+s.n+'</b>'+plural(s.n,'бомбочка','бомбочки','бомбочек')+'<small>цена по запросу</small></button>'}).join('');
+$('picks').innerHTML=FL.map(function(f,i){return '<li style="--acc:'+f.acc+'"><span class="th"><span style="background:'+f.ball+'"></span>'+(f.img?'<img src="'+f.img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="nm"><b>'+f.name+'</b><small>'+f.base+'</small></span><span class="step"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Убрать «'+f.name+'»">−</button><output id="c'+i+'">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Добавить «'+f.name+'»">+</button></span></li>'}).join('');
+$('sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSize(+b.dataset.n)});
+$('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;
+  if(+b.dataset.d>0){if(total()<size.n)cnt[i]++}else if(cnt[i])cnt[i]--;
+  render()});
+// «Взять по одной каждого»: добавляет по одному ещё не выбранному вкусу, пока есть место
+$('b-all').addEventListener('click',function(){for(var i=0;i<FL.length&&total()<size.n;i++)if(!cnt[i])cnt[i]=1;render()});
+$('b-reset').addEventListener('click',function(){cnt=cnt.map(function(){return 0});render()});
+$('b-add').addEventListener('click',function(){
+  cart.push({size:size,items:FL.map(function(f,i){return {name:f.name,n:cnt[i]}}).filter(function(x){return x.n})});
+  cnt=cnt.map(function(){return 0});render();renderCart();
+  toast('Набор добавлен в заказ. Можно собрать ещё один или оформить заказ.');
+});
+$('cart-list').addEventListener('click',function(e){var b=e.target.closest('.x');if(!b)return;cart.splice(+b.dataset.k,1);renderCart()});
+function setSize(n){size=SIZES.filter(function(s){return s.n===n})[0]||size;
+  // если новый размер меньше — убираем лишние с конца списка
+  for(var i=FL.length-1;i>=0&&total()>size.n;i--){while(cnt[i]&&total()>size.n)cnt[i]--}
+  render()}
+function render(){
+  var t=total(),full=t===size.n;
+  [].forEach.call($('sizes').children,function(b){b.setAttribute('aria-checked',+b.dataset.n===size.n)});
+  FL.forEach(function(f,i){$('c'+i).textContent=cnt[i];
+    var bs=$('picks').querySelectorAll('[data-i="'+i+'"]');bs[0].disabled=!cnt[i];bs[1].disabled=full;
+    bs[0].closest('li').classList.toggle('has',cnt[i]>0)});
+  $('b-status').innerHTML='<b>Набор из '+bombsGen(size.n)+'</b>: выбрано '+t+' из '+size.n+(full?' ✓':'');
+  $('b-prog').style.width=(t/size.n*100)+'%';
+  $('b-add').disabled=!full;$('b-reset').disabled=!t;$('b-all').disabled=full;
+}
+function renderCart(){
+  $('cart').hidden=!cart.length;
+  $('cart-list').innerHTML=cart.map(function(c,k){return '<li><div><b>'+(k+1)+'. Набор из '+bombsGen(c.size.n)+'</b>'+c.items.map(function(x){return esc(x.name)+(x.n>1?' ×'+x.n:'')}).join(', ')+'</div><button type="button" class="x" data-k="'+k+'" aria-label="Убрать набор '+(k+1)+'">✕</button></li>'}).join('');
+  layout();
+}
+var today=new Date();$('b-date').min=today.toISOString().slice(0,10);
+
+function message(){
+  var lines=['Здравствуйте! Хочу сделать заказ:'];
+  cart.forEach(function(c,k){lines.push('',(k+1)+') Набор из '+bombsGen(c.size.n)+':');c.items.forEach(function(x){lines.push('• '+x.name+' — '+x.n+' шт.')})});
+  var d=$('b-date').value;if(d){var p=d.split('-');lines.push('','Нужен к: '+p[2]+'.'+p[1]+'.'+p[0])}
+  var n=$('b-note').value.trim();if(n)lines.push((d?'':'\n')+'Пожелания / открытка: '+n);
+  lines.push('','(заказ с сайта)');
+  return lines.join('\n');
+}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},4000)}
+$('b-order').addEventListener('click',function(){
+  if(!cart.length)return;
+  var text=message();
+  try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(function(){})}catch(e){}
+  window.open('https://t.me/'+TG_USER+'?text='+encodeURIComponent(text),'_blank','noopener');
+  toast('Открываем Telegram. Текст заказа также скопирован — если поле пустое, просто вставьте его.');
+});
+render();
+</script>
+</body>
+</html>

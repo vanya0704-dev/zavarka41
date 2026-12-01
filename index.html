@@ -162,7 +162,7 @@ details p{font-size:14px;margin:4px 0 0}
 .cart li b{display:block;font-size:15px}
 .cart li .x{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #0b2d1d33;background:#fff;color:var(--g);font-size:16px;line-height:1}
 .cart li .x:hover{border-color:var(--g)}
-.cart-sum{margin:12px 0 0;font-size:16px;text-align:right}.cart-sum b{font-size:20px}
+.cart-sum{margin:12px 0 0;font-size:16px;text-align:right}.cart-sum b{font-size:20px}.cart-sum small{display:block;font-size:13px;color:#3d5c4c}
 .cart label{display:block;font-size:13px;font-weight:600;color:var(--g2);margin-bottom:12px}
 .cart input,.cart textarea{display:block;width:100%;margin-top:5px;font:15px/1.4 Mont,system-ui,sans-serif;color:var(--g);background:#fff;border:1.5px solid #0b2d1d26;border-radius:12px;padding:10px 12px;resize:vertical}
 .cart input:focus,.cart textarea:focus{outline:2px solid var(--g);outline-offset:1px}
@@ -220,7 +220,12 @@ ol.steps h3{margin:2px 0;font-size:17px}ol.steps p{margin:0;font-size:15px}
 footer{position:relative;z-index:2;background:var(--g);color:#d8cfbd;padding:30px 0;font-size:12px;text-align:center}
 footer img{height:56px;margin-bottom:8px}
 footer a{color:inherit}
-.seller{max-width:560px;margin:36px auto 0;padding:20px 28px;background:#fff;border-radius:20px;box-shadow:0 2px 10px #0b2d1d10;text-align:left;font-size:15px}
+.delivery{max-width:560px;margin:36px auto 0;padding:20px 28px;background:var(--g);color:var(--c);border-radius:20px;text-align:left}
+.delivery h3{font:400 30px/1 Marck,cursive;margin:0 0 10px;color:var(--c)}
+.delivery p{margin:0 0 6px;font-size:15px;line-height:1.55;color:#F6EFE2e6}
+.delivery p:last-child{margin:0}
+@media(max-width:760px){.delivery{padding:16px 18px}.delivery p{font-size:14px}}
+.seller{max-width:560px;margin:16px auto 0;padding:20px 28px;background:#fff;border-radius:20px;box-shadow:0 2px 10px #0b2d1d10;text-align:left;font-size:15px}
 .seller div{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #0B2D1D14}
 .seller div:last-child{border-bottom:0}
 .seller dt{flex:0 0 96px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--g2);padding-top:2px}
@@ -394,6 +399,7 @@ footer a{color:inherit}
     </div>
     <div>
       <label>К какой дате нужен заказ<input type="date" id="b-date"></label>
+      <label>Район или адрес доставки<input type="text" id="b-addr" autocomplete="street-address" placeholder="Чтобы мы рассчитали стоимость доставки"></label>
       <label>Пожелания или подпись на открытке<textarea id="b-note" rows="2" placeholder="Например: «Маме с любовью»"></textarea></label>
       <button class="btn" type="button" id="b-order">Сделать заказ</button>
       <p class="b-hint">Откроется переписка в Telegram с готовым сообщением — останется нажать «Отправить».</p>
@@ -435,6 +441,11 @@ footer a{color:inherit}
   <h2>Заказать</h2>
   <p class="lead">Напишите нам — поможем выбрать вкусы и соберём набор к нужной дате.</p>
   <div class="cbtns"><a class="btn" href="https://t.me/zavarka_41">Telegram @zavarka_41</a><a class="btn light" href="https://www.instagram.com/zavarka_41">Instagram* @zavarka_41</a><a class="btn light" href="mailto:zavarka41@mail.ru">zavarka41@mail.ru</a></div>
+  <div class="delivery">
+    <h3>Доставка</h3>
+    <p>Привозим заказы лично на&nbsp;машине&nbsp;— так хрупкие бомбочки доедут в&nbsp;целости и&nbsp;сохранности. Самовывоза нет.</p>
+    <p>Стоимость доставки рассчитываем индивидуально: она зависит от&nbsp;вашего района и&nbsp;удалённости.</p>
+  </div>
   <dl class="seller">
     <div><dt>Продавец</dt><dd>ИП Терещенко Сабина Александровна</dd></div>
     <div><dt>ОГРНИП</dt><dd>326410000019665</dd></div>
@@ -561,7 +572,7 @@ function render(){
 function renderCart(){
   $('cart').hidden=!cart.length;
   $('cart-list').innerHTML=cart.map(function(c,k){return '<li><div><b>'+(k+1)+'. «'+c.size.name+'» — '+rub(c.size.p)+'</b>'+c.items.map(function(x){return esc(x.name)+(x.n>1?' ×'+x.n:'')}).join(', ')+'</div><button type="button" class="x" data-k="'+k+'" aria-label="Убрать набор '+(k+1)+'">✕</button></li>'}).join('');
-  $('cart-sum').innerHTML='Итого: <b>'+rub(cartSum())+'</b>';
+  $('cart-sum').innerHTML='Итого: <b>'+rub(cartSum())+'</b><small>+ доставка, стоимость зависит от района</small>';
   layout();
 }
 var today=new Date();$('b-date').min=today.toISOString().slice(0,10);
@@ -569,9 +580,12 @@ var today=new Date();$('b-date').min=today.toISOString().slice(0,10);
 function message(){
   var lines=['Здравствуйте! Хочу сделать заказ:'];
   cart.forEach(function(c,k){lines.push('',(k+1)+') «'+c.size.name+'» — '+bombs(c.size.n)+', '+rub(c.size.p)+':');c.items.forEach(function(x){lines.push('• '+x.name+' — '+x.n+' шт.')})});
-  lines.push('','Итого: '+rub(cartSum()));
-  var d=$('b-date').value;if(d){var p=d.split('-');lines.push('','Нужен к: '+p[2]+'.'+p[1]+'.'+p[0])}
-  var n=$('b-note').value.trim();if(n)lines.push((d?'':'\n')+'Пожелания / открытка: '+n);
+  lines.push('','Итого: '+rub(cartSum())+' + доставка');
+  var extra=[];
+  var d=$('b-date').value;if(d){var p=d.split('-');extra.push('Нужен к: '+p[2]+'.'+p[1]+'.'+p[0])}
+  var a=$('b-addr').value.trim();if(a)extra.push('Доставка: '+a);
+  var n=$('b-note').value.trim();if(n)extra.push('Пожелания / открытка: '+n);
+  if(extra.length)lines.push('',extra.join('\n'));
   lines.push('','(заказ с сайта)');
   return lines.join('\n');
 }

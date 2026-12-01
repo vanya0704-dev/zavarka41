@@ -130,7 +130,7 @@ details p{font-size:14px;margin:4px 0 0}
 .sizes button{background:var(--c);border:2px solid #0b2d1d14;border-radius:18px;padding:14px 8px 12px;font:600 14px/1.25 Mont,system-ui,sans-serif;color:var(--g);text-align:center;transition:border-color .2s,box-shadow .2s,background .2s}
 .sizes button:hover{border-color:#0b2d1d40}
 .sizes button b{display:block;font:400 40px/1 Marck,cursive;margin-bottom:2px}
-.sizes button small{display:block;margin-top:6px;font-size:12px;font-weight:400;color:#3d5c4c}
+.sizes button small{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--g)}
 .sizes button[aria-checked=true]{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px #0b2d1d14,0 6px 16px #0b2d1d1a}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0 0 18px;padding:0}
 .picks li{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;background:var(--c);border:1.5px solid #0b2d1d12;border-radius:18px;transition:border-color .2s,background .2s}
@@ -162,6 +162,7 @@ details p{font-size:14px;margin:4px 0 0}
 .cart li b{display:block;font-size:15px}
 .cart li .x{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #0b2d1d33;background:#fff;color:var(--g);font-size:16px;line-height:1}
 .cart li .x:hover{border-color:var(--g)}
+.cart-sum{margin:12px 0 0;font-size:16px;text-align:right}.cart-sum b{font-size:20px}
 .cart label{display:block;font-size:13px;font-weight:600;color:var(--g2);margin-bottom:12px}
 .cart input,.cart textarea{display:block;width:100%;margin-top:5px;font:15px/1.4 Mont,system-ui,sans-serif;color:var(--g);background:#fff;border:1.5px solid #0b2d1d26;border-radius:12px;padding:10px 12px;resize:vertical}
 .cart input:focus,.cart textarea:focus{outline:2px solid var(--g);outline-offset:1px}
@@ -171,7 +172,7 @@ details p{font-size:14px;margin:4px 0 0}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:860px){.picks{grid-template-columns:1fr}.cart{grid-template-columns:1fr}}
 @media(max-width:560px){
-  .sizes{gap:8px}.sizes button{padding:10px 4px;font-size:12px;border-radius:14px}.sizes button b{font-size:32px}.sizes button small{font-size:10.5px}
+  .sizes{gap:8px}.sizes button{padding:10px 4px;font-size:12px;border-radius:14px}.sizes button b{font-size:32px}.sizes button small{font-size:12px}
   .picks li{padding:8px 10px 8px 8px;gap:10px}.picks .th{width:46px;height:46px}
   .step button{width:36px;height:36px}
   .bar{flex-wrap:wrap;gap:10px;padding:12px 14px}.bar .st{flex:1 0 100%}.bar .btn{flex:1;padding:12px 10px}
@@ -389,6 +390,7 @@ footer a{color:inherit}
     <div>
       <h3>Ваш заказ</h3>
       <ol id="cart-list"></ol>
+      <p class="cart-sum" id="cart-sum"></p>
     </div>
     <div>
       <label>К какой дате нужен заказ<input type="date" id="b-date"></label>
@@ -516,7 +518,9 @@ document.querySelectorAll('.rail-nav').forEach(function(nav){
 
 // ===== конструктор набора =====
 var FL=[].map.call(document.querySelectorAll('.flavor'),function(a){var img=a.querySelector('.ph img');return {name:a.querySelector('h3').textContent,base:a.querySelector('.base').textContent,ball:a.querySelector('.ball').style.background,acc:a.style.getPropertyValue('--acc'),img:img?img.getAttribute('src'):''}});
-var SIZES=[{n:1,name:'Маленькое чудо'},{n:2,name:'Тепло вдвоём'},{n:4,name:'Четыре желания'},{n:6,name:'Коробка чудес'}];
+var SIZES=[{n:1,name:'Маленькое чудо',p:490},{n:2,name:'Тепло вдвоём',p:790},{n:4,name:'Четыре желания',p:1490},{n:6,name:'Коробка чудес',p:2190}];
+function rub(p){return String(p).replace(/\B(?=(\d{3})+$)/g,' ')+' ₽'} // 1490 → «1 490 ₽»
+function cartSum(){return cart.reduce(function(a,c){return a+c.size.p},0)}
 var size=SIZES[3], cnt=FL.map(function(){return 0}), cart=[];
 var $=function(id){return document.getElementById(id)};
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c)}
@@ -525,7 +529,7 @@ function bombsGen(n){return n+' '+(n%10===1&&n%100!==11?'бомбочки':'бо
 function total(){return cnt.reduce(function(a,b){return a+b},0)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-$('sizes').innerHTML=SIZES.map(function(s){return '<button type="button" role="radio" data-n="'+s.n+'" title="'+s.name+'"><b>'+s.n+'</b>'+plural(s.n,'бомбочка','бомбочки','бомбочек')+'<small>цена по запросу</small></button>'}).join('');
+$('sizes').innerHTML=SIZES.map(function(s){return '<button type="button" role="radio" data-n="'+s.n+'" title="'+s.name+'"><b>'+s.n+'</b>'+plural(s.n,'бомбочка','бомбочки','бомбочек')+'<small>'+rub(s.p)+'</small></button>'}).join('');
 $('picks').innerHTML=FL.map(function(f,i){return '<li style="--acc:'+f.acc+'"><span class="th"><span style="background:'+f.ball+'"></span>'+(f.img?'<img src="'+f.img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span><span class="nm"><b>'+f.name+'</b><small>'+f.base+'</small></span><span class="step"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Убрать «'+f.name+'»">−</button><output id="c'+i+'">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Добавить «'+f.name+'»">+</button></span></li>'}).join('');
 $('sizes').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSize(+b.dataset.n)});
 $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;
@@ -550,20 +554,22 @@ function render(){
   FL.forEach(function(f,i){$('c'+i).textContent=cnt[i];
     var bs=$('picks').querySelectorAll('[data-i="'+i+'"]');bs[0].disabled=!cnt[i];bs[1].disabled=full;
     bs[0].closest('li').classList.toggle('has',cnt[i]>0)});
-  $('b-status').innerHTML='<b>Набор из '+bombsGen(size.n)+'</b>: выбрано '+t+' из '+size.n+(full?' ✓':'');
+  $('b-status').innerHTML='<b>«'+size.name+'», '+rub(size.p)+'</b>: выбрано '+t+' из '+size.n+(full?' ✓':'');
   $('b-prog').style.width=(t/size.n*100)+'%';
   $('b-add').disabled=!full;$('b-reset').disabled=!t;$('b-all').disabled=full;
 }
 function renderCart(){
   $('cart').hidden=!cart.length;
-  $('cart-list').innerHTML=cart.map(function(c,k){return '<li><div><b>'+(k+1)+'. Набор из '+bombsGen(c.size.n)+'</b>'+c.items.map(function(x){return esc(x.name)+(x.n>1?' ×'+x.n:'')}).join(', ')+'</div><button type="button" class="x" data-k="'+k+'" aria-label="Убрать набор '+(k+1)+'">✕</button></li>'}).join('');
+  $('cart-list').innerHTML=cart.map(function(c,k){return '<li><div><b>'+(k+1)+'. «'+c.size.name+'» — '+rub(c.size.p)+'</b>'+c.items.map(function(x){return esc(x.name)+(x.n>1?' ×'+x.n:'')}).join(', ')+'</div><button type="button" class="x" data-k="'+k+'" aria-label="Убрать набор '+(k+1)+'">✕</button></li>'}).join('');
+  $('cart-sum').innerHTML='Итого: <b>'+rub(cartSum())+'</b>';
   layout();
 }
 var today=new Date();$('b-date').min=today.toISOString().slice(0,10);
 
 function message(){
   var lines=['Здравствуйте! Хочу сделать заказ:'];
-  cart.forEach(function(c,k){lines.push('',(k+1)+') Набор из '+bombsGen(c.size.n)+':');c.items.forEach(function(x){lines.push('• '+x.name+' — '+x.n+' шт.')})});
+  cart.forEach(function(c,k){lines.push('',(k+1)+') «'+c.size.name+'» — '+bombs(c.size.n)+', '+rub(c.size.p)+':');c.items.forEach(function(x){lines.push('• '+x.name+' — '+x.n+' шт.')})});
+  lines.push('','Итого: '+rub(cartSum()));
   var d=$('b-date').value;if(d){var p=d.split('-');lines.push('','Нужен к: '+p[2]+'.'+p[1]+'.'+p[0])}
   var n=$('b-note').value.trim();if(n)lines.push((d?'':'\n')+'Пожелания / открытка: '+n);
   lines.push('','(заказ с сайта)');
